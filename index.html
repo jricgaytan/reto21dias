@@ -377,6 +377,20 @@
     box-shadow: 0 2px 8px rgba(26,14,6,0.4);
   }
 
+  .reset-btn {
+    display: block;
+    margin: 24px auto 0;
+    padding: 10px 18px;
+    border: 1px solid var(--sepia);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--smoke);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+
   /* ── Toast ── */
   .toast {
     position: fixed;
@@ -506,6 +520,7 @@
   <div class="habits-section">
     <div class="section-title" id="dayTitle">Día 1 — Hábitos</div>
     <div id="habitsList"></div>
+    <button type="button" class="reset-btn" onclick="resetChallenge()">Reiniciar reto</button>
   </div>
 </div>
 
@@ -668,6 +683,26 @@ function saveDay() {
     ? `🔥 Día perfecto. Sigue ardiendo.`
     : `✦ Día ${currentDay - 1} guardado — ${done}/${HABITS.length} hábitos`;
   showToast(msg);
+}
+
+function resetChallenge() {
+  if (!window.confirm('¿Reiniciar el reto? Se borrará todo el progreso de los 21 días en este dispositivo. Esta acción no se puede deshacer.')) return;
+
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    showToast('No se pudo reiniciar el reto');
+    return;
+  }
+
+  data = {};
+  currentDay = 1;
+  todayChecks = new Array(HABITS.length).fill(false);
+  closeModalBtn();
+  renderDaysGrid();
+  renderHabits();
+  window.scrollTo(0, 0);
+  showToast('Reto reiniciado');
 }
 
 function showToast(msg) {
